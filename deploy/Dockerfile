@@ -33,7 +33,7 @@ RUN dotnet publish src/TaskYojitsu.Web/TaskYojitsu.Web.csproj -c Release --no-re
     && dotnet publish src/TaskYojitsu.Tool/TaskYojitsu.Tool.csproj -c Release --no-restore -o /out/tool
 
 # ---------------------------------------------------------------- 実行用
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.12-noble-chiseled@sha256:48e51f2f6798897be7ac4e775c049ed8fe60d3190f637e1f9c9dc7513efa659c
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled@sha256:2721816bf06e13da5a162a9e3ee759ae475697f75730e25cca647976034896e0
 WORKDIR /app
 COPY --from=build /out/app ./
 COPY --from=build /out/tool /tool/
