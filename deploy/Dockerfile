@@ -5,7 +5,7 @@
 # 実行用のイメージはシェルのない chiseled（root 以外の利用者 app で動く）。運用コマンドも同じイメージに入れる（/tool）。
 
 # ---------------------------------------------------------------- 画面（React）のビルド
-FROM node:24.21.0-trixie-slim@sha256:8ec5d7557396cfe32d21c3f9c13072355ceab22b584578ca4bb28af31120cffe AS web
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS web
 WORKDIR /src/web
 RUN npm install --global --ignore-scripts pnpm@12.7.0
 COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml ./
